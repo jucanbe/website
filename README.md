@@ -1,31 +1,68 @@
-# OEG website — Design 01-c: Editorial in the logo colours, with news and events
+# Ontology Engineering Group (OEG) website
 
-**The version we are working on (2026-12-09).** It is design 01-b with these changes on the front page:
+Website of the Ontology Engineering Group (OEG) of Universidad Politécnica de Madrid, in Spanish (`/es/`) and English (`/en/`).
 
-- **Width:** the content is never wider than 1520 px; on wider screens the margins grow.
-- **The team:** one row of eight photos, then the number of people in each group.
-- **Latest news (3) and events (2)** replace "Where we are": the address is already in the footer.
-- **Current projects:** chosen in `content/{es,en}/pages/home.md` (`projects:`), so that each language shows projects described in that language.
-- **Publications:** the main page shows an index of years (with the number of publications of each) and a search over all of them, whose results appear only while searching; each year has its own page (`/es/publications/2008/`). Code: `pubYearIndex`, `publicationIndex` and `publicationYear` in `lib/kit.mjs`; the year pages are added in `lib/site.mjs`.
-- **2026-12-11:**
-  - **Front page:** news and events moved to the first column (in place of the loose illustration); "The OEG in figures" was then removed.
-  - **Results:** three cards (technologies by category, ontologies, publications per year as a bar chart), without the resources list.
-  - **Join us:** the page is in two columns (how to join | open and five previous offers); the duplicated PhD block is removed; all offers are on `/opportunities/archive/`.
-  - **Contact:** one screen (address | how to get here | campus map), no repeated images.
-  - **News dates:** every news item has a date in `data/news.csv` (`date`), and `date_source` says how it was found. When only the year is known, the date is 1 January.
-- **Inherited text fixes:** the presentation no longer repeats the subtitle; "dos cientos" → "doscientos"; "ingeniería Ontológica" → "ingeniería ontológica".
+It is a static site. A small Node script builds it from CSV files and Markdown texts, with no framework and no database. The result in `dist/` is plain HTML, CSS and a little JavaScript, ready for any web server or for GitHub Pages.
 
-What follows describes design 01-b, on which it is based.
+## Sections
 
+- **Home:** a one-screen summary with:
+  - what the group does;
+  - current projects and highlighted results;
+  - open positions;
+  - the team;
+  - the latest news and events.
+- **About OEG:** presentation, history, awards and standardization activities.
+- **Research:** the research areas.
+- **Projects:** current projects, other recent projects, and completed projects with a search. Each project has its own page: funder, dates, principal investigator and participants.
+- **People:** the team, grouped by position, with a search and a page per person.
+- **Results:**
+  - technologies and services;
+  - ontologies;
+  - publications, with an index of years, a page per year and a search over all of them;
+  - doctoral theses;
+  - software registrations.
+- **Join us:** how to join the group and the open positions. Every published offer is on `/opportunities/archive/`. An offer closes by itself when its deadline passes.
+- **News and events:** newest first, with an index of years and a "News" or "Event" tag on each item.
+- **Contact:** address, how to get here and the campus map.
 
-The same site as design 01 (same structure, content and one-screen front page) on white, in the two colours of the official OEG logo:
+## Editing the content
 
-- **Blue `#236cb5`:** structure, titles of sections, links, the main button, the illustrations.
-- **Red `#ee2c31`:** what must stand out: the open-positions box, the current page in the menu, the accents of the illustrations.
-- **Red text:** uses `#c4161c` (6.0:1 on white), because the logo red is only 4.2:1, below the 4.5:1 needed for small text.
-- **Text:** navy `#102a47`; soft panels `#eef4fb`; the open-positions box `#fdf1f1`.
+Each kind of record is one CSV file in `data/`, with one row per record and a stable `id` column. Longer texts are Markdown files in `content/es/` and `content/en/`, one per record and language.
 
-**This folder is self-contained**, like design 01:
+| What | Data | Text |
+|---|---|---|
+| People and groups | `data/people.csv`, `data/people_groups.csv` | `content/<lang>/people/<id>.md` |
+| Projects | `data/projects.csv` (`start`, `end`, `reference`) | `content/<lang>/projects/<id>.md` |
+| Research areas | `data/research_areas.csv` | `content/<lang>/research-areas/<id>.md` |
+| Technologies and ontologies | `data/technologies.csv`, `data/ontologies.csv` | `content/<lang>/technologies/`, `content/<lang>/ontologies/` |
+| Publications | `data/publications.csv` | — |
+| Doctoral theses | `data/theses.csv` | — |
+| Software registrations | `data/software.csv` | — |
+| Job offers | `data/opportunities.csv` (`deadline`) | `content/<lang>/opportunities/<id>.md` |
+| News and events | `data/news.csv`, `data/events.csv` (`date`) | `content/<lang>/news/`, `content/<lang>/events/` |
+| Fixed pages (home, about, contact, join us…) | — | `content/<lang>/pages/<id>.md` |
+| Address, e-mails, social links | `data/organization.csv`, `data/links.csv` | — |
+
+Some fields are computed when the site is built:
+
+- **Projects:** a project with an `end` date is shown as current until that day.
+- **Offers:** an offer is open until its `deadline`.
+
+Images are in `images/` and downloadable files in `documents/`; both are referred to as `/images/…` and `/files/…`.
+
+`npm run validate` checks the data before every build:
+
+- the columns of every CSV file;
+- dates, e-mail addresses and links;
+- that referenced images and files exist;
+- that every Markdown file has its row.
+
+When something is wrong, it reports the file and the line.
+
+## Running it locally
+
+Requires Node 18 or later.
 
 ```bash
 npm install
@@ -39,87 +76,55 @@ npm run build
 npm run serve
 ```
 
-The site is then at http://localhost:8107/.
+The site is then at http://localhost:8107/. `npm run check-links` checks every internal link and image of the built site.
 
-It is a copy of design 01 made on 2026-12-09. Only these differ:
+## Code
 
-- `src/styles.css` (palette);
-- `build.mjs` and `package.json` (name `editorial-b`, port 8106);
-- `src/templates.mjs` (art folder);
-- `images/generated/editorial-b/`: the illustrations of 01, recoloured.
+- `lib/content.mjs` reads and checks the CSV and Markdown files.
+- `lib/site.mjs` defines the pages, routes and interface texts in both languages.
+- `lib/sections.mjs` and `lib/kit.mjs` hold the markup of the inner pages, lists, publications and filters.
+- `src/templates.mjs` holds the page layout and the home page; `src/styles.css` holds the styles.
+- `client/oeg.js` handles search filters, the mobile menu and closing offers after their deadline.
+- `scripts/` holds the validator, the local server and the link checker.
 
-Content edits made in one copy do not reach the other.
-
-People's photos are shown as they are (in colour; some original photos are black and white). Design 01 shows them in greyscale.
+The colours are those of the OEG logo: blue `#236cb5`, red `#ee2c31`, and `#c4161c` for red text, which needs more contrast on white.
 
 ## Publishing on GitHub Pages
 
-This folder works as a repository on its own. `.github/workflows/pages.yml` builds the site and publishes it.
+`.github/workflows/pages.yml` publishes the site on GitHub Pages. It runs:
 
-1. Create an empty repository on GitHub, for example `oeg-web`.
-2. Upload the contents of this folder (not the folder itself) to its `main` branch. `node_modules/` and `dist/` stay out, through `.gitignore`.
-   ```bash
-   cd oeg_onepage_editorial_c
-   git init -b main
-   git add .
-   git commit -m "OEG website, design 01-c"
-   git remote add origin https://github.com/<user>/oeg-web.git
-   git push -u origin main
-   ```
-3. On GitHub: **Settings › Pages › Build and deployment › Source: GitHub Actions**.
-4. The workflow runs on every push to `main`, by hand from the **Actions** tab, and every day at 05:00 UTC (so offers close when their deadline passes). Each run:
-   - installs the dependencies (`npm ci`);
-   - validates the data;
-   - builds the site with the right prefix (`/oeg-web/` for a project site, `/` for `<user>.github.io` or a custom domain);
-   - checks every internal link;
-   - publishes `dist/`.
-5. The site is at `https://<user>.github.io/oeg-web/`.
+- on every push to `master` (or `main`);
+- by hand, from the **Actions** tab;
+- every day at 05:00 UTC, so that offers close when their deadline passes.
+
+Each run:
+
+1. installs the dependencies (`npm ci`);
+2. validates the data;
+3. builds the site with the right prefix: `/<repository>/` for a project site, `/` for `<user>.github.io` or a custom domain;
+4. checks every internal link;
+5. publishes `dist/`.
+
+The first time, set **Settings › Pages › Build and deployment › Source** to **GitHub Actions**. `node_modules/` and `dist/` are not committed (`.gitignore`).
 
 To try the same build locally:
+
 ```bash
 npm ci
-npm run build -- --base=/oeg-web/
-npm run check-links -- --base=/oeg-web/
+npm run build -- --base=/website/
+npm run check-links -- --base=/website/
 ```
 
-## Data from the group CV (November 2026)
+## Where the content comes from
 
-On 2026-12-11 the content was brought up to date with the OEG group CV ("CV Grupo_personal", November 2026). Everything taken from it says so on the page ("Datos del CV de grupo del OEG (noviembre de 2026)").
-
-- **People** (`data/people.csv`, `data/people_groups.csv`):
-  - 13 people added: Juan Cano de Benito, Héctor Sánchez San Blas, 3 support staff, 4 PhD students, and 4 master's and undergraduate students. The last ones are in a new group, "Estudiantes de máster y grado".
-  - Professors' positions follow the CV ([CU], [TU], [PPL], [AD]), and they are sorted by surname, as in the CV.
-  - Six people moved to the PhD students, where the CV lists them: Jorge Martín Izquierdo, Edmundo Mori, Adrián Vargas, Pablo Torija, Camilla Roveri and Esteban González.
-  - Name fixes: "LCamilla" → Camilla Roveri, and Meem Arafat → Meem Arafat Manab.
-  - The CV does not list these people, who are kept as they were: Esteban García Cuesta, Andrea Cimmino, Diego Conde, Lucía Sánchez González, Victoria Saura, Paula Marina Blanco, Katherine Corredor, Daniel Peña, Marina Pindado, Jhon Rueda and Cristina Sandobal.
-- **Projects** (`data/projects.csv` gains the columns `start`, `end` and `reference`):
-  - 71 projects with details: title, reference, funder, dates, PI linked to their profile, and participants. They come from the detailed list of the last five years.
-  - The status is computed from `end`: a project is current until its last day.
-  - 33 projects that the CV only names, with their reference:
-    - those from older calls are marked as completed;
-    - those from 2019 onwards, with no dates, appear under "Otros proyectos recientes".
-  - The inherited projects that were marked as current (CLARITY, MobileAge, TheyBuyForYou…) are not among the CV's current projects and are now completed.
-- **Publications** (`data/publications.csv` gains `citation` and `source`):
-  - 248 references from 2020 to 2026, kept as the CV writes them; 2 exact duplicates were dropped.
-  - The year comes from the reference itself when it gives one, otherwise from the CV's heading.
-  - The type (article, conference, chapter, other) is a guess from the text.
-- **New pages:**
-  - Resultados › Tesis doctorales (`data/theses.csv`, 48 theses).
-  - Resultados › Registros de software (`data/software.csv`, 51 registrations). Each one links to its technology page when one exists.
-- **Sobre el OEG:**
-  - the standardization section, which was empty, now has the CV's table of bodies and groups;
-  - a new "Historia" section covers the group's founding, milestones, partner companies and universities, visiting researchers and the events it organised.
-- **Resultados:** the cards no longer show counts.
-
-## Publications from Google Scholar (December 2026)
-
-The group CV only lists some publications, so on 2026-12-11 the Google Scholar profiles of the current members were read: 42 profiles, 1,558 titles from 2014 on.
-
-- **Profiles:** the Scholar search "ontology engineering group", plus searches by name for members whose profile does not mention the group. Profiles of former members were not used.
-- **Added:** 1,264 titles that were not on the site. Each one has its title, authors (Scholar shortens long lists with "…") and venue, and `source` = `scholar` in `data/publications.csv`.
-- **Left out:**
-  - titles without a year (47);
-  - titles already on the site (199), counting as the same title any whose first 45 letters match, so subtitle and punctuation differences do not add a duplicate;
-  - titles shorter than 15 letters (12).
-- **Type:** guessed from the venue. arXiv, Zenodo and similar are "Otro".
-- **Not checked one by one:** Scholar profiles also hold work from other institutions, preprints of later papers, and reports. These need a review by hand.
+- **Original site:** texts, people, projects, technologies, ontologies, news, events and offers come from the previous OEG website.
+  - Every news item has a date in `data/news.csv`.
+  - `date_source` says how the date was found.
+  - When only the year is known, the date is 1 January.
+- **Group CV (November 2026):** updates people, projects, theses, software registrations, standardization activities and the group's history. Pages that use it say so.
+- **Publications** (`source` column in `data/publications.csv`):
+  - up to 2019: the UPM Digital Archive (`oa.upm.es`);
+  - from 2020: the group CV, with references kept as the CV writes them;
+  - from 2014: the publications that were still missing, taken from the Google Scholar profiles of the current members (December 2026), with title, authors and venue.
+  - The publication type is guessed from the text.
+  - Scholar profiles may include work done outside the group, and preprints of later papers. These entries were not reviewed one by one.
