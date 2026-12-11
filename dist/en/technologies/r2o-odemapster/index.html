@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>R2O and ODEMapster (deprecated) · OEG</title>
+<meta name="description" content="Research group on Ontological Engineering, the Semantic Web, Linked Data and Natural Language at Universidad Politécnica de Madrid.">
+<meta name="theme-color" content="#ffffff">
+<link rel="alternate" hreflang="en" href="/en/technologies/r2o-odemapster/">
+<link rel="alternate" hreflang="es" href="/es/technologies/r2o-odemapster/">
+<meta property="og:title" content="R2O and ODEMapster (deprecated) · OEG">
+<meta property="og:description" content="Research group on Ontological Engineering, the Semantic Web, Linked Data and Natural Language at Universidad Politécnica de Madrid.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_GB">
+<meta property="og:image" content="/images/generated/editorial-c/social-preview.png">
+<link rel="icon" href="/images/brand/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="/images/brand/apple-touch-icon.png">
+<link rel="stylesheet" href="/fonts/source-serif-4/font.css">
+<link rel="stylesheet" href="/fonts/inter/font.css">
+<link rel="stylesheet" href="/assets/site.css">
+<script src="/assets/oeg.js" defer></script>
+
+</head>
+<body class="t-technology">
+<a class="skip" href="#main">Skip to content</a>
+<header class="masthead">
+  <a class="brand" href="/en/"><img class="brand__logo" src="/images/brand/oeg-upm-logo.png" alt="Ontology Engineering Group — Home" width="407" height="298"></a>
+  <button class="nav-toggle" type="button" data-nav-toggle aria-controls="site-nav" aria-expanded="false"><span class="visually-hidden">Open the menu</span><span aria-hidden="true">Menu</span></button>
+  <nav id="site-nav" class="nav" aria-label="Menu"><ul><li><a href="/en/research/">Research</a></li><li><a href="/en/projects/">Projects</a></li><li><a href="/en/people/">People</a></li><li><a href="/en/results/" aria-current="page">Results</a></li><li><a href="/en/opportunities/">Join us</a></li><li><a href="/en/news/">News and events</a></li><li><a href="/en/contact/">Contact</a></li></ul></nav>
+  <a class="lang-switch" href="/es/technologies/r2o-odemapster/" hreflang="es" lang="es"><span aria-hidden="true">ES</span><span class="visually-hidden">Leer en español</span></a>
+</header>
+<main id="main" class="main">
+<div class="article"><header class="page-head page-head--detail">
+  <div><p class="kicker">Earlier technologies</p><h1>R2O and ODEMapster (deprecated)</h1>
+  
+  </div>
+  <figure class="page-head__logo"><img src="/images/stories/logos/r2o.png" alt="" loading="lazy" decoding="async"></figure>
+</header>
+<div class="prose"><p><strong><strong>R2O &amp; ODEMapster</strong></strong> is no longer been used or maintained by our group. It has been replaced by the morph suite of tools, which includes <a href="/en/technologies/morph-rdb/">morph-RDB</a>, <a href="/en/technologies/morph-gft/">morph-GFT</a> and morph-streams.</p>
+<p><strong>R2O &amp; ODEMapster</strong> is an integrated framework for the formal specification, evaluation, verification and exploitation of the semantic mappings between ontologies and relational databases. This integrated framework consists of:</p>
+<p>R2O,  a declarative, XML-based language that allows the description of arbitrarily complex mapping expressions between ontology elements (concepts, attributes and relations) and relational elements (relations and attributes).</p>
+<p><img loading="lazy" decoding="async" alt="odeampster" src="/images/stories/logos/odeampster.png">ODEMapster processor, which generates Semantic Web instances from relational instances based on the mapping description expressed in an R2O document. ODEMapster offers two modes of execution: Query driven upgrade (on-the-fly query translation) and massive upgrade batch process that generates all possible Semantic Web individuals from the data repository.</p>
+<p><img loading="lazy" decoding="async" alt="odemapsterprocess" src="/images/stories/odemapsterprocess.png"></p>
+<p>Recently in the context of the NeOn project, we have developed the ODEMapster plugin that is included in the NeOn Toolkit. This plugin offers to the user a GUI to create, execute, or query the R2O mappings.</p>
+<p>To use ODEMapster plugin, first NeOn Toolkit has to be installed. NeOn Toolkit can be installed from <a href="http://www.neon-toolkit.org/" rel="noopener">www.neon-toolkit.org</a>. Once downloaded, just execute the file and follow the instructions.</p>
+<p>After Neon Toolkit has been installed, the next step is to install ODEMapster plugin. This can be done by the following actions:</p>
+<ul>
+<li>Open Neon Toolkit.</li>
+<li>From the Help menu of Neon Toolkit, choose “Software Updates” ? “Find and Install”.</li>
+<li>An Install/Update window will appear inside Neon Toolkit.
+<ul>
+<li>if you have installed this plugin before, choose: “Search for update”</li>
+<li>if you haven't installed this plugin before, choose: “Search for new features”</li>
+<li>Select “Neon Toolkit Update Site” from the available update sites and click finish</li>
+<li>Select “ODEMapster” under “Ontology Population” and then click next</li>
+<li>Select “Agree” to the license agreement.</li>
+<li>Click “Finish” on the installation window.</li>
+</ul>
+</li>
+</ul>
+<p>For more complete information, see the <a href="http://geo.linkeddata.es/c/document_library/get_file?uuid=2a944333-4cd6-4ff1-aaab-68f62fbf0d3c&amp;groupId=10136" rel="noopener">manual de ODEMapster</a>.</p>
+<h3>How it works?</h3>
+<p>For the hydrOntology and every database we have created an R2O document (that describes the correspondences between a database and the ontology). Then, we ran the ODEMapster processor to generate the RDF instances. IGN databases are stored in a MySQL and ORACLE, and the ontology is expressed in OWL.</p>
+<p><img loading="lazy" decoding="async" alt="igndatasets" src="/images/stories/igndatasets.png"></p>
+<h3>Successful stories of ODEMapster</h3>
+<ol>
+<li><strong>FAO</strong> - <a href="http://fao.org" rel="noopener">http://fao.org</a></li>
+<li><strong>Guntars Bumars</strong> - University of Latvia - Institute of Mathematics and Computer Science - <a href="http://www.lumii.lv/Pages/computer.htm" rel="noopener">http://www.lumii.lv/Pages/computer.htm</a></li>
+<li><strong>Christian M. Fletcher</strong> - Department of Computer Science - Durham University - <a href="http://www.dur.ac.uk/ecs/computing.science/undergraduate09/whatis/" rel="noopener">http://www.dur.ac.uk/ecs/computing.science/undergraduate09/whatis/</a></li>
+<li><strong>iSOCO</strong> - <a href="http://www.isoco.com" rel="noopener">http://www.isoco.com</a></li>
+<li><strong>GIS4GOV project</strong></li>
+<li><strong>SemsorGrid</strong> - <a href="http://www.semsorgrid4env.eu/" rel="noopener">http://www.semsorgrid4env.eu/</a></li>
+<li><strong>GeoLinkedData</strong> - <a href="http://geo.linkeddata.es/" rel="noopener">http://geo.linkeddata.es/</a></li>
+<li><strong>WEB n+1</strong> - <a href="http://www.webenemasuno.es" rel="noopener">http://www.webenemasuno.es</a></li>
+</ol>
+</div></div>
+</main>
+<footer class="colophon">
+  <p><span>© Ontology Engineering Group · Universidad Politécnica de Madrid</span><span>Avda. Montepríncipe, s/n, Boadilla del Monte, 28660, Spain</span>
+  <span><a href="/en/about/">About OEG</a> · <a href="/en/publications/">Publications</a> · <a href="/en/events/">Events</a> · <a href="https://github.com/oeg-upm" rel="noopener">GitHub</a></span></p>
+</footer>
+</body>
+</html>

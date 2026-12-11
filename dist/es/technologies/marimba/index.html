@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MARiMbA · OEG</title>
+<meta name="description" content="Grupo de investigación en Ingeniería Ontológica, Web Semántica, Datos Enlazados y Lenguaje Natural de la Universidad Politécnica de Madrid.">
+<meta name="theme-color" content="#ffffff">
+<link rel="alternate" hreflang="es" href="/es/technologies/marimba/">
+<link rel="alternate" hreflang="en" href="/en/technologies/marimba/">
+<meta property="og:title" content="MARiMbA · OEG">
+<meta property="og:description" content="Grupo de investigación en Ingeniería Ontológica, Web Semántica, Datos Enlazados y Lenguaje Natural de la Universidad Politécnica de Madrid.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_ES">
+<meta property="og:image" content="/images/generated/editorial-c/social-preview.png">
+<link rel="icon" href="/images/brand/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="/images/brand/apple-touch-icon.png">
+<link rel="stylesheet" href="/fonts/source-serif-4/font.css">
+<link rel="stylesheet" href="/fonts/inter/font.css">
+<link rel="stylesheet" href="/assets/site.css">
+<script src="/assets/oeg.js" defer></script>
+
+</head>
+<body class="t-technology">
+<a class="skip" href="#main">Saltar al contenido</a>
+<header class="masthead">
+  <a class="brand" href="/es/"><img class="brand__logo" src="/images/brand/oeg-upm-logo.png" alt="Ontology Engineering Group — Inicio" width="407" height="298"></a>
+  <button class="nav-toggle" type="button" data-nav-toggle aria-controls="site-nav" aria-expanded="false"><span class="visually-hidden">Abrir el menú</span><span aria-hidden="true">Menú</span></button>
+  <nav id="site-nav" class="nav" aria-label="Menú"><ul><li><a href="/es/research/">Investigación</a></li><li><a href="/es/projects/">Proyectos</a></li><li><a href="/es/people/">Personas</a></li><li><a href="/es/results/" aria-current="page">Resultados</a></li><li><a href="/es/opportunities/">Únete</a></li><li><a href="/es/news/">Noticias y eventos</a></li><li><a href="/es/contact/">Contacto</a></li></ul></nav>
+  <a class="lang-switch" href="/en/technologies/marimba/" hreflang="en" lang="en"><span aria-hidden="true">EN</span><span class="visually-hidden">Read in English</span></a>
+</header>
+<main id="main" class="main">
+<div class="article"><header class="page-head page-head--detail">
+  <div><p class="kicker">Tecnologías</p><h1>MARiMbA</h1>
+  
+  </div>
+  
+</header>
+<div class="prose"><p><strong>MARiMbA</strong> es una herramienta orientada a bibliotecas para transformar sus registros en formato <a href="http://www.loc.gov/marc/" rel="noopener">MARC</a> (MAchine-ReadableCataloging) a RDF, siguiendo las mejores prácticas de Linked Data [<a href="http://www.w3.org/DesignIssues/LinkedData.html" rel="noopener">1</a>][<a href="http://linkeddatabook.com/editions/1.0/" rel="noopener">2</a>][<a href="http://patterns.dataincubator.org/book/" rel="noopener">3</a>].</p>
+<p>La herramienta soporta todo el proceso de asignación de correspondencias transformación entre los metadatos contenidos en los registros MARC y los vocabularios elegidos para generar RDF. Es una herramienta diseñada para facilitar el proceso de generación de Linked Data y permitir que sea llevado a cabo por el personal de las bibliotecas sin necesidad de asistencia técnica. Para ello, MARiMbA ofrece las siguientes características:</p>
+<ul>
+<li>Está probada para transformar registros de autoridad y bibliográficos.</li>
+<li>Todo el trabajo se realiza a través de hojas de cálculo, no siendo necesario conocer el manejo de ningún lenguaje de mapeo o transformación adicional (XML, XSLT, etc.)</li>
+<li>La herramienta realiza un análisis previo de los registros a transformar, generando las plantillas para las correspondencias a partir de dicho análisis. Dichas plantillas están enfocadas a mejorar la toma de decisiones del usuario, la identificación de errores y la evaluación del proceso de transformación.</li>
+<li>Permite usar cualquier vocabulario o mezcla de vocabularios en RDFS/OWL</li>
+<li>Incluye un fichero de configuración que permite realizar ajustes en la transformación. En cualquier caso, viene con una configuración por defecto que sigue el modelo <a href="http://www.ifla.org/publications/functional-requirements-for-bibliographic-records" rel="noopener">FRBR</a> (Functional RequirementsforBibliographicRecords).</li>
+<li>Incluye un servidor SPARQL ligero (<a href="http://openjena.org/wiki/Fuseki" rel="noopener">Fuseki</a>) que permite al usuario ejecutar</li>
+</ul>
+<p>La herramienta ha sido utilizada con éxito para realizar la transformación a RDF de cerca de 7 millones de registros MARC 21 de la <a href="http://datos.bne.es/" rel="noopener">Biblioteca Nacional de España</a>, y que ha dado como resultado alrededor de 60 millones de tripletas RDF. Los datos transformados son accesibles a través de SPARQL en <a href="http://datos.bne.es/sparql" rel="noopener">http://datos.bne.es/sparql</a>. Por otro lado, un ejemplo de uno de los registros transformados es accesible en la siguiente dirección: <a href="http://datos.bne.es/resource/XX1718747" rel="noopener">http://datos.bne.es/resource/XX1718747</a></p>
+<h2>¿Cómo utilizarlo?</h2>
+<p>Necesitas:</p>
+<ul>
+<li>Registros MARC (autoridad y/o bibliográficos) en formato ISO 2709</li>
+<li>Java 1.6 o superior en el path (comprueba con java -version si no estás seguro)</li>
+<li>Un editor de hojas de cálculo (<a href="http://www.openoffice.org/" rel="noopener">OpenOffice</a>, <a href="http://www.libreoffice.org/" rel="noopener">LibreOffice</a>, Ms Excel, etc.)</li>
+</ul>
+<p>Pasos:</p>
+<ol>
+<li>Guardar/mover los ficheros MARC a transformar en la carpeta <strong>data</strong>. Poner los bibliográficos en la carpeta <strong>data/bibliographic</strong> y los de autoridad en <strong>data/authority</strong>. Se pueden transformar tantos ficheros como se desee.</li>
+<li>Ejecutar el comando que genera las plantillas de mapping: &quot;<em>marimba --generatemappings -a -b</em>&quot;   Esta acción genera 3 hojas de cálculo: classificationMapping y annotationMapping, relationsMapping. Además, crea una hoja de cálculo adicional, alias, que permite asignar alias a aquellas clases y propiedades RDF más usadas para evitar utilizar la URI completa. Las hojas de cálculo se encuentran por defecto en la carpeta <strong>mappings</strong>.</li>
+<li>Utilizando las hojas de cálculo generadas, asignar correspondencias entre las combinaciones encontradas en los registros MARC y las clases y propiedades de los vocabularios elegidos. Cada hoja de cálculo tiene una función definida:
+<ul>
+<li>classificationMapping: asignar la clase o tipo de recurso RDF a generar para cada una de las combinaciones.</li>
+<li>annotationMapping: asignar la propiedad RDF a generar a partir de cada uno de los subcampos.</li>
+<li>relationsMapping: asignar la relación RDF a establecer entre los recursos encontrados que presentan una determinada variación de subcampos.</li>
+</ul>
+</li>
+<li>Guardar en la carpeta <strong>models</strong> los ficheros RDF de los vocabularios utilizados. Para ello necesitas descargarlos de la Web o exportarlos a un fichero si estabas usando un editor de ontologías (como <a href="http://neon-toolkit.org/wiki/Main_Page" rel="noopener">NeOnToolkit</a> o <a href="http://protege.stanford.edu/" rel="noopener">Protégé</a>).</li>
+<li>Ejecutar el comando que genera RDF tomando las correspondencias, los registros y los vocabularios: &quot;<em>marimba --generaterdf -a -b --writeresultado.rdf&quot;</em></li>
+<li>Si se quieren hacer consultas SPARQL directamente sobre los datos se puede ejecutar un servidor RDF ligero (Fuseki). Para ello se debe ejecutar: &quot;<em>run-marimba-server&quot;</em></li>
+</ol>
+<p>Y en la dirección <a href="http://localhost:3030/" rel="noopener">http://localhost:3030/</a> se pueden hacer consultas sobre los datos generados</p>
+<h2>¿Interesado?</h2>
+<p>La herramienta estará disponible a principios de 2012. Sin embargo, si quiere más información o utilizar la herramienta para transformar los datos de tu institución, contacte con: <a href="mailto:dvila@fi.upm.es">dvila@fi.upm.es</a> o <a href="mailto:boris.villazon@terrazas.name">boris.villazon@terrazas.name</a></p>
+</div></div>
+</main>
+<footer class="colophon">
+  <p><span>© Ontology Engineering Group · Universidad Politécnica de Madrid</span><span>Avda. Montepríncipe, s/n, Boadilla del Monte, 28660, España</span>
+  <span><a href="/es/about/">Sobre el OEG</a> · <a href="/es/publications/">Publicaciones</a> · <a href="/es/events/">Eventos</a> · <a href="https://github.com/oeg-upm" rel="noopener">GitHub</a></span></p>
+</footer>
+</body>
+</html>

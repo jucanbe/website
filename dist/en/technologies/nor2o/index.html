@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NOR2O · OEG</title>
+<meta name="description" content="Research group on Ontological Engineering, the Semantic Web, Linked Data and Natural Language at Universidad Politécnica de Madrid.">
+<meta name="theme-color" content="#ffffff">
+<link rel="alternate" hreflang="en" href="/en/technologies/nor2o/">
+<link rel="alternate" hreflang="es" href="/es/technologies/nor2o/">
+<meta property="og:title" content="NOR2O · OEG">
+<meta property="og:description" content="Research group on Ontological Engineering, the Semantic Web, Linked Data and Natural Language at Universidad Politécnica de Madrid.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_GB">
+<meta property="og:image" content="/images/generated/editorial-c/social-preview.png">
+<link rel="icon" href="/images/brand/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="/images/brand/apple-touch-icon.png">
+<link rel="stylesheet" href="/fonts/source-serif-4/font.css">
+<link rel="stylesheet" href="/fonts/inter/font.css">
+<link rel="stylesheet" href="/assets/site.css">
+<script src="/assets/oeg.js" defer></script>
+
+</head>
+<body class="t-technology">
+<a class="skip" href="#main">Skip to content</a>
+<header class="masthead">
+  <a class="brand" href="/en/"><img class="brand__logo" src="/images/brand/oeg-upm-logo.png" alt="Ontology Engineering Group — Home" width="407" height="298"></a>
+  <button class="nav-toggle" type="button" data-nav-toggle aria-controls="site-nav" aria-expanded="false"><span class="visually-hidden">Open the menu</span><span aria-hidden="true">Menu</span></button>
+  <nav id="site-nav" class="nav" aria-label="Menu"><ul><li><a href="/en/research/">Research</a></li><li><a href="/en/projects/">Projects</a></li><li><a href="/en/people/">People</a></li><li><a href="/en/results/" aria-current="page">Results</a></li><li><a href="/en/opportunities/">Join us</a></li><li><a href="/en/news/">News and events</a></li><li><a href="/en/contact/">Contact</a></li></ul></nav>
+  <a class="lang-switch" href="/es/technologies/nor2o/" hreflang="es" lang="es"><span aria-hidden="true">ES</span><span class="visually-hidden">Leer en español</span></a>
+</header>
+<main id="main" class="main">
+<div class="article"><header class="page-head page-head--detail">
+  <div><p class="kicker">Earlier technologies</p><h1>NOR2O</h1>
+  
+  </div>
+  <figure class="page-head__logo"><img src="/images/stories/tecnologias/nor2o.png" alt="" loading="lazy" decoding="async"></figure>
+</header>
+<div class="prose"><p><em><strong>NOR2O</strong> is no longer used or maintained by our group.</em></p>
+<p><strong>NOR2O</strong> is a Library for Transforming Non-Ontological Resources to Ontologies. <strong>Non-Ontological Resources</strong> (<strong>NORs</strong>) are knowledge resources whose semantics have not been formalized yet by an ontology. There is a big amount of NORs that embody knowledge about some particular domains and that represent some degree of consensus.</p>
+<p>Within the context of the NeOn Methodology, we propose a general method for re-engineering NORs into ontologies. The method is based on the so-called re-engineering patterns, which define a procedure that transforms the non-ontological resources components into ontology representational primitives using WordNet1 for disambiguating the implicit relations. Here we present the description of NOR2O, a Java library that implements the transformations suggested by the patterns.</p>
+<p>A high level conceptual architecture diagram of the modules involved is shown in Fig. 1. The <strong>NOR Connector</strong> loads classification schemes, thesauri, and lexicons modelled with their corresponding data models, and implemented in databases, XML, flat files and spreadsheets.</p>
+<p>The <strong>Transformer</strong> performs the transformation suggested by the patterns, by implementing the sequence of activities included in the patterns. This module interacts with the Semantic Relation Disambiguator module for obtaining the suggested semantic relations of the NOR elements.</p>
+<p>The <strong>Semantic Relation Disambiguator</strong> is in charge of obtaining the semantic relation between two NOR elements. Basically, the module receives two NOR elements from the Transformer module and returns the semantic relation between them. The module connects the external resource through the External Resource Service module to get the relation.</p>
+<p>The <strong>External Resource Service</strong> is in charge of interacting with externalresources for obtaining the semantic relations between two NOR elements. At this moment the module interacts with WordNet. We are implementing the access to DBpedia2.</p>
+<p>The <strong>OR Connector</strong> generates the ontology in OWL-DL. To this end, this module is relying on the OWL API3.Finally, to conclude the description of the software library, it is worth to mention that the implementation of this library follows a modular approach, therefore it is possible to extend it to include other types of NORs, data models, and implementations in a simple way, as well as exploiting other external resources for relation disambiguation.</p>
+<p><strong>Fig. 1</strong>. Modules of the NOR2O software library.</p>
+</div></div>
+</main>
+<footer class="colophon">
+  <p><span>© Ontology Engineering Group · Universidad Politécnica de Madrid</span><span>Avda. Montepríncipe, s/n, Boadilla del Monte, 28660, Spain</span>
+  <span><a href="/en/about/">About OEG</a> · <a href="/en/publications/">Publications</a> · <a href="/en/events/">Events</a> · <a href="https://github.com/oeg-upm" rel="noopener">GitHub</a></span></p>
+</footer>
+</body>
+</html>

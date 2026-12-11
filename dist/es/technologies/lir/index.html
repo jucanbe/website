@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LIR - Linguistic Information Repository · OEG</title>
+<meta name="description" content="Grupo de investigación en Ingeniería Ontológica, Web Semántica, Datos Enlazados y Lenguaje Natural de la Universidad Politécnica de Madrid.">
+<meta name="theme-color" content="#ffffff">
+<link rel="alternate" hreflang="es" href="/es/technologies/lir/">
+<link rel="alternate" hreflang="en" href="/en/technologies/lir/">
+<meta property="og:title" content="LIR - Linguistic Information Repository · OEG">
+<meta property="og:description" content="Grupo de investigación en Ingeniería Ontológica, Web Semántica, Datos Enlazados y Lenguaje Natural de la Universidad Politécnica de Madrid.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_ES">
+<meta property="og:image" content="/images/generated/editorial-c/social-preview.png">
+<link rel="icon" href="/images/brand/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="/images/brand/apple-touch-icon.png">
+<link rel="stylesheet" href="/fonts/source-serif-4/font.css">
+<link rel="stylesheet" href="/fonts/inter/font.css">
+<link rel="stylesheet" href="/assets/site.css">
+<script src="/assets/oeg.js" defer></script>
+
+</head>
+<body class="t-technology">
+<a class="skip" href="#main">Saltar al contenido</a>
+<header class="masthead">
+  <a class="brand" href="/es/"><img class="brand__logo" src="/images/brand/oeg-upm-logo.png" alt="Ontology Engineering Group — Inicio" width="407" height="298"></a>
+  <button class="nav-toggle" type="button" data-nav-toggle aria-controls="site-nav" aria-expanded="false"><span class="visually-hidden">Abrir el menú</span><span aria-hidden="true">Menú</span></button>
+  <nav id="site-nav" class="nav" aria-label="Menú"><ul><li><a href="/es/research/">Investigación</a></li><li><a href="/es/projects/">Proyectos</a></li><li><a href="/es/people/">Personas</a></li><li><a href="/es/results/" aria-current="page">Resultados</a></li><li><a href="/es/opportunities/">Únete</a></li><li><a href="/es/news/">Noticias y eventos</a></li><li><a href="/es/contact/">Contacto</a></li></ul></nav>
+  <a class="lang-switch" href="/en/technologies/lir/" hreflang="en" lang="en"><span aria-hidden="true">EN</span><span class="visually-hidden">Read in English</span></a>
+</header>
+<main id="main" class="main">
+<div class="article"><header class="page-head page-head--detail">
+  <div><p class="kicker">Tecnologías</p><h1>LIR - Linguistic Information Repository</h1>
+  
+  </div>
+  <figure class="page-head__logo"><img src="/images/stories/tecnologias/lir.png" alt="" loading="lazy" decoding="async"></figure>
+</header>
+<div class="prose"><p><strong>LIR </strong> es un modelo de propiedad lingüístico que será publicado y utilizado con ontologías de dominio. En sí mismo, ha sido implementado como una ontología en OWL. El LIR cubre un subconjunto de elementos léxicos y terminológicos de las descripciones que reflejan la realización lingüística de una ontología de dominio en los diferentes lenguajes naturales. Por lo tanto, su propósito principal es asociar la información multilingüe a las ontologías, con el objetivo de contribuir a la <em>Ontology Localization Activity</em>.</p>
+<p><strong>Figure 1. Diagrama UML del moedlo LIR.l</strong></p>
+<p>La información léxica y terminológica capturada en la LIR se organiza alrededor de la clase <em> LexicalEntry</em>, como se muestra en la Figura 1. <em>LexicalEntry </em> se considera una unión de formas de la palabra (<em>Lexicalization</em>) y significado (<em>Sense</em>). Esta estructura se ha inspirado en el <em>Lexical Markup Framework</em> (LMF) del estándar ISO. El cumplimiento de esta norma es importante por dos razones principales: (a), se pueden establecer enlaces a diccionarios modelados de acuerdo a esta norma, y (b) LIR puede ampliarse de forma flexible con las extensiones modulares de LMF para modelar aspectos lingüísticos específicos, tales como la morfología o la sintaxis profunda, que no están presentes en LIR en su etapa actual.<br>
+<br>
+El resto de las clases que componen LIR son <em>Language, Definition, Source, Note y UsageContext</em>. Estos pueden ser vinculados a las clases <em>Lexicalization </em> y <em>Sense</em>. Cada lexicalización está asociada a un sentido. La clase <em>Sense </em> representa el significado del concepto de ontología en un idioma determinado. Se ha modelado como una clase vacía con el fin de garantizar la interoperabilidad con otras normas y señalar a los recursos externos que describen ese sentido. El significado del concepto en una lengua determinada (que no se solapan completamente con la descripción formal del concepto en la ontología) es &quot;materializado&quot; en la clase <em>Definition</em>, es decir, se expresa en lenguaje natural. El <em>UsageContext </em> nos da información acerca de cómo la palabra se comporta sintácticamente en una lengua determinada por medio de ejemplos ilustrativos. <em>Source information</em>,la fuente de información, se puede conectar a cualquier clase en el modelo para realizar un seguimiento de la procedencia de la información. Por último, en la clase <em>Note </em> se ha intentado incluir cualquier información acerca de las especificidades del lenguaje, connotaciones, estilo, registro, etc. Mediante la determinación de la lengua de un <em>LexicalEntry</em>, podemos hacer que el sistema muestre sólo la información lingüística asociada a la pertenencia a una ontología determinado idioma.<br>
+<br>
+La versión actual de LIR es soportado por el sistema LabelTranslator, un plugin de NeOn Toolkit. Tan pronto como una ontología se importa en NeOn Toolkit, el conjunto de clases capturado en LIR se asocia automáticamente a cada elemento de la ontología, específicamente, a las clases de la ontología y propiedades, por medio de la relación <em>hasLexicalEntry</em>. De esta manera, el resto de las clases lingüísticas organizadas en torno a la clase <em>LexicalEntry </em> están vinculadas a un elemento de la ontología.</p>
+<p>La figura 2 muestra una instantánea de <em> hydrOntology</em>, una ontología del dominio Hidrográfico, y la información lingüística multilingüe asociada a sus clases. En este ejemplo, la clase del Río cuenta con 6 entradas léxicas asociadas a ella en diferentes lenguas naturales.</p>
+<p><img loading="lazy" decoding="async" alt="labeltrans1" src="/images/stories/tecnologias/labeltrans1.png"></p>
+<p><strong>Figure 2. Extracto de la clase Río de hydrOntology y sus LexicalEntries relacionadas.<br></strong></p>
+<p><img loading="lazy" decoding="async" alt="labeltrans2" src="/images/stories/tecnologias/labeltrans2.png"></p>
+<p><strong>Figure 3. Lexicalization, Lexical Entry Senses y Definitions pertenecientes a LexicalEntry-5</strong></p>
+<p><strong>LabelTranslator NeOn Toolkit plugin</strong> ha sido creado para automatizar el proceso de Ontology Localization. Ontology Localization consiste en adaptar una ontología a las necesidades de una comunidad concreta lingüística y cultural, tal como se definen en el Glosario de Neon. Actualmente, los idiomas soportados por el plug-in son el español, inglés y alemán. Una vez que las traducciones se obtienen para las etiquetas de la ontología original, se almacenan en el modelo LIR. Sin embargo, si el sistema no es compatible con la combinación de idiomas que nos interesa, podemos usarlo como referencia de la API de LIR implemetada en el NeOn Toolkit. En este sentido, se puede introducir manualmente la información lingüística necesaria para nuestros propósitos.</p>
+<p>El NeOn Toolkit se puede descargar desde <a href="http://www.neon-toolkit.org/" rel="noopener">www.neon-toolkit.org</a>. Una vez instalado, siga las instrucciones para utilizar el plugin LabelTranslator.</p>
+<p>Para instalar el plugin LabelTranslator, es necesario seguir los pasos que se enumeran a continuación: Seleccione &quot; NeOn Toolkit Update Site &quot; y haga clic en Finalizar. El sitio de actualización verificará las nuevas funcionalidades. Una lista de plug-ins disponibles se mostrará organizada por temas. LabelTranslator se muestra bajo de la categoría &quot; Development &quot;. Seleccione LabelTranslator y haga clic en Siguiente:</p>
+<ul>
+<li>Open Neon Toolkit.</li>
+<li>In the Help menu click &quot;Software Updates&quot; --&gt; &quot;Find and Install&quot;.</li>
+<li>An Install/Update window will appear.
+<ul>
+<li>If the plugin has been installed before, click: &quot;Search for update&quot;</li>
+<li>If that is not the case, choose: &quot;Search for new features&quot;</li>
+<li>Select &quot;Neon Toolkit Update Site&quot; and click Finish</li>
+<li>Select &quot;LabelTranslator&quot; under &quot;Development&quot;, and click next</li>
+<li>Select &quot;Agree&quot; in the license agreement</li>
+<li>Select &quot;Finish&quot; in the installing window</li>
+</ul>
+</li>
+</ul>
+</div></div>
+</main>
+<footer class="colophon">
+  <p><span>© Ontology Engineering Group · Universidad Politécnica de Madrid</span><span>Avda. Montepríncipe, s/n, Boadilla del Monte, 28660, España</span>
+  <span><a href="/es/about/">Sobre el OEG</a> · <a href="/es/publications/">Publicaciones</a> · <a href="/es/events/">Eventos</a> · <a href="https://github.com/oeg-upm" rel="noopener">GitHub</a></span></p>
+</footer>
+</body>
+</html>

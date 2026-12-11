@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>morph-RDB · OEG</title>
+<meta name="description" content="Research group on Ontological Engineering, the Semantic Web, Linked Data and Natural Language at Universidad Politécnica de Madrid.">
+<meta name="theme-color" content="#ffffff">
+<link rel="alternate" hreflang="en" href="/en/technologies/morph-rdb/">
+<link rel="alternate" hreflang="es" href="/es/technologies/morph-rdb/">
+<meta property="og:title" content="morph-RDB · OEG">
+<meta property="og:description" content="Research group on Ontological Engineering, the Semantic Web, Linked Data and Natural Language at Universidad Politécnica de Madrid.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_GB">
+<meta property="og:image" content="/images/generated/editorial-c/social-preview.png">
+<link rel="icon" href="/images/brand/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="/images/brand/apple-touch-icon.png">
+<link rel="stylesheet" href="/fonts/source-serif-4/font.css">
+<link rel="stylesheet" href="/fonts/inter/font.css">
+<link rel="stylesheet" href="/assets/site.css">
+<script src="/assets/oeg.js" defer></script>
+
+</head>
+<body class="t-technology">
+<a class="skip" href="#main">Skip to content</a>
+<header class="masthead">
+  <a class="brand" href="/en/"><img class="brand__logo" src="/images/brand/oeg-upm-logo.png" alt="Ontology Engineering Group — Home" width="407" height="298"></a>
+  <button class="nav-toggle" type="button" data-nav-toggle aria-controls="site-nav" aria-expanded="false"><span class="visually-hidden">Open the menu</span><span aria-hidden="true">Menu</span></button>
+  <nav id="site-nav" class="nav" aria-label="Menu"><ul><li><a href="/en/research/">Research</a></li><li><a href="/en/projects/">Projects</a></li><li><a href="/en/people/">People</a></li><li><a href="/en/results/" aria-current="page">Results</a></li><li><a href="/en/opportunities/">Join us</a></li><li><a href="/en/news/">News and events</a></li><li><a href="/en/contact/">Contact</a></li></ul></nav>
+  <a class="lang-switch" href="/es/technologies/morph-rdb/" hreflang="es" lang="es"><span aria-hidden="true">ES</span><span class="visually-hidden">Leer en español</span></a>
+</header>
+<main id="main" class="main">
+<div class="article"><header class="page-head page-head--detail">
+  <div><p class="kicker">Technologies</p><h1>morph-RDB</h1>
+  
+  </div>
+  
+</header>
+<div class="prose"><p><strong>morph-RDB</strong> [1] (formerly called ODEMapster) is an RDB2RDF engine developed by the <a href="/en/">Ontology Engineering Group</a>, which follows the R2RML specification (<a href="http://www.w3.org/TR/r2rml/" rel="noopener">http://www.w3.org/TR/r2rml/</a>). morph-RDB supports two operational modes:</p>
+<ul><li>Data upgrade, which consists in generating RDF data from a relational database according to the R2RML mapping descriptions.</li><li>Query translation, which allows evaluating SPARQL queries over a virtual RDF dataset, by rewriting those queries into SQL according to the R2RML mapping descriptions.</li></ul>
+<p>morph-RDB outperforms similar state-of-the-art tools (D2R) and query translation algorithms (e.g., the one proposed by Chebotko and colleagues in 2009) by employing various types of optimisations during the query rewriting process, so as to generate more efficient SQL queries. Some of these optimisations are self-join elimination, subquery elimination, and left-outer join elimination. morph-RDB has been tested with the BSBM synthetic benchmark and has been successfully deployed in various Spanish/EU projects (Integrate, Répener, and BizkaiSense) .</p>
+<p>At the moment, morph-RDB works with relational database management systems like MySQL, PostgreSQL and MonetDB. In addition, morph-RDB has also been extended to support Google Fusion Tables in a project called <a href="/en/technologies/morph-gft/">morph-GFT</a> [2] [5], and we are currenly integrating it with our Linked Data Platform implementation (LDP) [3] [4].</p>
+<p>The morph-RDB project repository can be found at <a href="https://github.com/oeg-upm/morph-rdb" rel="noopener">https://github.com/oeg-upm/morph-rdb</a> and the instructions of how to use it can be found at <a href="https://github.com/oeg-upm/morph-rdb/wiki." rel="noopener">https://github.com/oeg-upm/morph-rdb/wiki.</a></p>
+<p>[1] Freddy Priyatna, Oscar Corcho, Juan Sequeda. Formalisation and Experiences of R2RML-based SPARQL to SQL query translation using Morph. World Wide Web Conference (WWW 2014). (To Appear)<br>
+[2] Freddy Priyatna, Carlos Buil Aranda, Oscar Corcho. Applying SPARQL-DQP for Federated SPARQL Querying over Google Fusion Tables. Extended Semantic Web Conference (ESWC 2013) demo track. <a href="http://link.springer.com/content/pdf/10.1007/978-3-642-41242-4_22.pdf" rel="noopener">link</a><br>
+[3] Mihindukulasooriya, N., García-Castro, R., Esteban-Gutiérrez, M.: Linked Data Platform as a novel approach for Enterprise Application Integration. (Oct 2013)<br>
+[4] Mihindukulasooriya, N., Priyatna F., Corcho, O., García-Castro, R. and Esteban-Gutiérrez, M. morph-LDP: An R2RML-based Linked Data Platform implementation. The 11th Extended Semantic Web Conference 2014 Demo Session, Crete, Greece.<br>
+[5] <a href="https://github.com/oeg-upm/morph-gft" rel="noopener">https://github.com/oeg-upm/morph-gft</a></p>
+</div></div>
+</main>
+<footer class="colophon">
+  <p><span>© Ontology Engineering Group · Universidad Politécnica de Madrid</span><span>Avda. Montepríncipe, s/n, Boadilla del Monte, 28660, Spain</span>
+  <span><a href="/en/about/">About OEG</a> · <a href="/en/publications/">Publications</a> · <a href="/en/events/">Events</a> · <a href="https://github.com/oeg-upm" rel="noopener">GitHub</a></span></p>
+</footer>
+</body>
+</html>

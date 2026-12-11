@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kyrie · OEG</title>
+<meta name="description" content="Research group on Ontological Engineering, the Semantic Web, Linked Data and Natural Language at Universidad Politécnica de Madrid.">
+<meta name="theme-color" content="#ffffff">
+<link rel="alternate" hreflang="en" href="/en/technologies/kyrie/">
+<link rel="alternate" hreflang="es" href="/es/technologies/kyrie/">
+<meta property="og:title" content="Kyrie · OEG">
+<meta property="og:description" content="Research group on Ontological Engineering, the Semantic Web, Linked Data and Natural Language at Universidad Politécnica de Madrid.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_GB">
+<meta property="og:image" content="/images/generated/editorial-c/social-preview.png">
+<link rel="icon" href="/images/brand/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="/images/brand/apple-touch-icon.png">
+<link rel="stylesheet" href="/fonts/source-serif-4/font.css">
+<link rel="stylesheet" href="/fonts/inter/font.css">
+<link rel="stylesheet" href="/assets/site.css">
+<script src="/assets/oeg.js" defer></script>
+
+</head>
+<body class="t-technology">
+<a class="skip" href="#main">Skip to content</a>
+<header class="masthead">
+  <a class="brand" href="/en/"><img class="brand__logo" src="/images/brand/oeg-upm-logo.png" alt="Ontology Engineering Group — Home" width="407" height="298"></a>
+  <button class="nav-toggle" type="button" data-nav-toggle aria-controls="site-nav" aria-expanded="false"><span class="visually-hidden">Open the menu</span><span aria-hidden="true">Menu</span></button>
+  <nav id="site-nav" class="nav" aria-label="Menu"><ul><li><a href="/en/research/">Research</a></li><li><a href="/en/projects/">Projects</a></li><li><a href="/en/people/">People</a></li><li><a href="/en/results/" aria-current="page">Results</a></li><li><a href="/en/opportunities/">Join us</a></li><li><a href="/en/news/">News and events</a></li><li><a href="/en/contact/">Contact</a></li></ul></nav>
+  <a class="lang-switch" href="/es/technologies/kyrie/" hreflang="es" lang="es"><span aria-hidden="true">ES</span><span class="visually-hidden">Leer en español</span></a>
+</header>
+<main id="main" class="main">
+<div class="article"><header class="page-head page-head--detail">
+  <div><p class="kicker">Technologies</p><h1>Kyrie</h1>
+  
+  </div>
+  
+</header>
+<div class="prose"><p>Kyrie is a query rewriting system that uses an ontology to rewrite a Datalog query into an different Datalog query that captures the knowledge of the ontology. The rewritten query obtains extensionally from a data source the results (certain answers) that are extensionally or intensionally implied by the original query.</p>
+<p>When no recursion is involved the rewritten Datalog query can be unfolded into a union of conjunctive queries, which can later be transformed to SQL or other languages, with other tools like Morph.</p>
+<p>Kyrie started as a fork of <a href="http://www.cs.ox.ac.uk/isg/tools/Requiem/" rel="noopener">REQUIEM</a>. The focus for this system has been set on:</p>
+<ul>
+<li>improving rewriting times</li>
+<li>producing shorter queries when possible, since they should imply less computational load for systems accepting the rewritten queries.</li>
+<li>keeping the expressive logic ELHIO for the description of the ontology.</li>
+</ul>
+<p>These objectives have been achieved as can be seen in the <a href="http://j.mp/benchmarkqueryrewriting" rel="noopener">evaluation</a>. The main publications related with this work are the following:</p>
+<ol>
+<li>Mora, José and Corcho, Óscar. &quot;Engineering optimisations in query rewriting for OBDA&quot; <em>I-SEMANTICS, 2013</em>, 4-6 September 2013, Graz, Austria.</li>
+<li>Mora, J. and Corcho, Oscar. (2013). Towards a systematic benchmarking of ontology-based query rewriting systems. <em>The 12th International Semantic Web Conference (ISWC2013)</em> (p./pp. 369--384), 21-26 October 2013, Sydney, Australia.</li>
+</ol>
+</div></div>
+</main>
+<footer class="colophon">
+  <p><span>© Ontology Engineering Group · Universidad Politécnica de Madrid</span><span>Avda. Montepríncipe, s/n, Boadilla del Monte, 28660, Spain</span>
+  <span><a href="/en/about/">About OEG</a> · <a href="/en/publications/">Publications</a> · <a href="/en/events/">Events</a> · <a href="https://github.com/oeg-upm" rel="noopener">GitHub</a></span></p>
+</footer>
+</body>
+</html>

@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LabelTranslator · OEG</title>
+<meta name="description" content="Grupo de investigación en Ingeniería Ontológica, Web Semántica, Datos Enlazados y Lenguaje Natural de la Universidad Politécnica de Madrid.">
+<meta name="theme-color" content="#ffffff">
+<link rel="alternate" hreflang="es" href="/es/technologies/labeltranslator/">
+<link rel="alternate" hreflang="en" href="/en/technologies/labeltranslator/">
+<meta property="og:title" content="LabelTranslator · OEG">
+<meta property="og:description" content="Grupo de investigación en Ingeniería Ontológica, Web Semántica, Datos Enlazados y Lenguaje Natural de la Universidad Politécnica de Madrid.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_ES">
+<meta property="og:image" content="/images/generated/editorial-c/social-preview.png">
+<link rel="icon" href="/images/brand/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="/images/brand/apple-touch-icon.png">
+<link rel="stylesheet" href="/fonts/source-serif-4/font.css">
+<link rel="stylesheet" href="/fonts/inter/font.css">
+<link rel="stylesheet" href="/assets/site.css">
+<script src="/assets/oeg.js" defer></script>
+
+</head>
+<body class="t-technology">
+<a class="skip" href="#main">Saltar al contenido</a>
+<header class="masthead">
+  <a class="brand" href="/es/"><img class="brand__logo" src="/images/brand/oeg-upm-logo.png" alt="Ontology Engineering Group — Inicio" width="407" height="298"></a>
+  <button class="nav-toggle" type="button" data-nav-toggle aria-controls="site-nav" aria-expanded="false"><span class="visually-hidden">Abrir el menú</span><span aria-hidden="true">Menú</span></button>
+  <nav id="site-nav" class="nav" aria-label="Menú"><ul><li><a href="/es/research/">Investigación</a></li><li><a href="/es/projects/">Proyectos</a></li><li><a href="/es/people/">Personas</a></li><li><a href="/es/results/" aria-current="page">Resultados</a></li><li><a href="/es/opportunities/">Únete</a></li><li><a href="/es/news/">Noticias y eventos</a></li><li><a href="/es/contact/">Contacto</a></li></ul></nav>
+  <a class="lang-switch" href="/en/technologies/labeltranslator/" hreflang="en" lang="en"><span aria-hidden="true">EN</span><span class="visually-hidden">Read in English</span></a>
+</header>
+<main id="main" class="main">
+<div class="article"><header class="page-head page-head--detail">
+  <div><p class="kicker">Tecnologías</p><h1>LabelTranslator</h1>
+  
+  </div>
+  
+</header>
+<div class="prose"><p><strong>LabelTranslator</strong> es un plug-in desarrollado dentro del proyecto <a href="/es/projects/neon/">NeOn</a>. Este plug-in está implementado para la herramienta NeOn Toolkit y su función es la localización de los elementos , clases y propiedades, de una ontología en OWL creando un modelo repositorio lingüístico, llamado LIR por sus iniciales en inglés (Linguistic Information Repository).</p>
+<p>El acceso multilingüe a las ontologías, hoy en día, se exige por parte de las instituciones de todo el mundo con un gran número de recursos disponibles en diferentes idiomas. Para resolver este problema, proponemos LabelTranslator, un plug-in que automáticamente localiza ontologías. LabelTranslator toma como entrada una ontología cuyas etiqueta se describen en un lenguaje natural fuente y obtiene la traducción más probable en lenguaje natural destino. En total, el plug-in soporta las siguientes funcionalidades:</p>
+<ul>
+<li><strong>Obtiene la traducción más probable para cada etiqueta de la ontología.</strong> LabelTranslator se basa en dos módulos avanzados para esta tarea. El primer servicio, de traducción, obtiene automáticamente las diferentes traducciones posibles de una etiqueta de la ontología mediante el acceso a diferentes recursos lingüísticos. Este servicio también utiliza un método de composición con el fin de traducir las etiquetas compuestas (etiquetas formadas por varias palabras). El segundo módulo, el ranking de las traducciones, ordena las diferentes traducciones de acuerdo a la similitud con su contexto léxico y semántico. El método se basa en una medida de relación sobre la base de glosas a la ambigüedad de las traducciones. Esto se realiza mediante la comparación de los sentidos asociados a cada posible traducción y su contexto.</li>
+<li><strong>Captura toda la información lingüística asociada con los conceptos utilizando un modelo lingüístico como repositorio (LIR)</strong>. LIR, Repositorio de Información Lingüística, es un modelo portátil que se puede asociar a cualquiera de los términos de una ontología OWL a través de un meta-ontología OWL. Las clases principales que componen LIR (lexicalización, sentido de la definición, contexto de uso, notas y procedencia) se organizan alrededor de la clase LexicalEntry, que está vinculado a  cada término de la ontología (por medio de la relación hasLexicalEntry). El conjunto de conceptos LIR permite una completa descripción en lenguaje natural del término de la ontología al que está asociado. Además, por medio de las típicas relaciones léxicas ya sea en el mismo idioma (por ejemplo, hasSynonym) a través de idiomas (hasTranslation), LIR organiza la información lingüística en el mismo lenguaje natural y entre diferentes idiomas con el fin de proporcionar un conjunto multilingüe de información que permita la localización  de la ontología.</li>
+<li><strong>Utiliza un mecanismo de sincronización para mantener la ontología y la información lingüística sincronizada.</strong> La adición de nuevos términos en la ontología o la supresión de términos existentes se controla mediante el avanzado seguimiento de cambios (basado en los recursos Delta1) utilizado en NeOn Toolkit. Este mecanismo es capaz de captar los cambios aun cuando ontológicamente hayan cambiado su posición en el modelo de la ontología. Con la adopción de esta función, LabelTranslator puede identificar con precisión el conjunto mínimo de cambios necesarios para ajustar la estructura del modelo lingüístico, un paso crítico para asegurar que un cambio importante se haga  en la ontología localizado.</li>
+</ul>
+<p>Para descargar LabelTranslator, es necesario disponer de NeOn Toolkit que se puede descargar desde la página principal del proyecto <a href="http://www.neon-toolkit.org/" rel="noopener">NeOn Toolkit</a>. Una vez descargada la herramienta e instalada, mediante el update site que proporciona la herramienta, podrá descargarse el plug-in LabelTranslator. La documentación de uso está disponible en la herramienta una vez descargado el plug-in e instalado.</p>
+</div></div>
+</main>
+<footer class="colophon">
+  <p><span>© Ontology Engineering Group · Universidad Politécnica de Madrid</span><span>Avda. Montepríncipe, s/n, Boadilla del Monte, 28660, España</span>
+  <span><a href="/es/about/">Sobre el OEG</a> · <a href="/es/publications/">Publicaciones</a> · <a href="/es/events/">Eventos</a> · <a href="https://github.com/oeg-upm" rel="noopener">GitHub</a></span></p>
+</footer>
+</body>
+</html>

@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MARiMbA · OEG</title>
+<meta name="description" content="Research group on Ontological Engineering, the Semantic Web, Linked Data and Natural Language at Universidad Politécnica de Madrid.">
+<meta name="theme-color" content="#ffffff">
+<link rel="alternate" hreflang="en" href="/en/technologies/marimba/">
+<link rel="alternate" hreflang="es" href="/es/technologies/marimba/">
+<meta property="og:title" content="MARiMbA · OEG">
+<meta property="og:description" content="Research group on Ontological Engineering, the Semantic Web, Linked Data and Natural Language at Universidad Politécnica de Madrid.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_GB">
+<meta property="og:image" content="/images/generated/editorial-c/social-preview.png">
+<link rel="icon" href="/images/brand/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="/images/brand/apple-touch-icon.png">
+<link rel="stylesheet" href="/fonts/source-serif-4/font.css">
+<link rel="stylesheet" href="/fonts/inter/font.css">
+<link rel="stylesheet" href="/assets/site.css">
+<script src="/assets/oeg.js" defer></script>
+
+</head>
+<body class="t-technology">
+<a class="skip" href="#main">Skip to content</a>
+<header class="masthead">
+  <a class="brand" href="/en/"><img class="brand__logo" src="/images/brand/oeg-upm-logo.png" alt="Ontology Engineering Group — Home" width="407" height="298"></a>
+  <button class="nav-toggle" type="button" data-nav-toggle aria-controls="site-nav" aria-expanded="false"><span class="visually-hidden">Open the menu</span><span aria-hidden="true">Menu</span></button>
+  <nav id="site-nav" class="nav" aria-label="Menu"><ul><li><a href="/en/research/">Research</a></li><li><a href="/en/projects/">Projects</a></li><li><a href="/en/people/">People</a></li><li><a href="/en/results/" aria-current="page">Results</a></li><li><a href="/en/opportunities/">Join us</a></li><li><a href="/en/news/">News and events</a></li><li><a href="/en/contact/">Contact</a></li></ul></nav>
+  <a class="lang-switch" href="/es/technologies/marimba/" hreflang="es" lang="es"><span aria-hidden="true">ES</span><span class="visually-hidden">Leer en español</span></a>
+</header>
+<main id="main" class="main">
+<div class="article"><header class="page-head page-head--detail">
+  <div><p class="kicker">Technologies</p><h1>MARiMbA</h1>
+  
+  </div>
+  
+</header>
+<div class="prose"><p><strong>MARiMbA</strong> is a command-line tool, designed with librarians in mind, to transform <a href="http://www.loc.gov/marc/" rel="noopener">MARC</a> (MAchine-Readable Cataloging) records to RDF, following Linked Data best practices [<a href="http://www.w3.org/DesignIssues/LinkedData.html" rel="noopener">1</a>][<a href="http://linkeddatabook.com/editions/1.0/" rel="noopener">2</a>][<a href="http://patterns.dataincubator.org/book/" rel="noopener">3</a>].</p>
+<p>The tool supports the whole mapping and transformation process from MARC metadata to RDFS/OWL vocabularies. It is a tool aimed at facilitating the Linked Data generation process and at allowing librarians to carry out the RDF generation without any technical support. In order to achieve this, MARiMbA has the following features:</p>
+<ul>
+<li>The tool works with MARC authority and bibliographic formats.</li>
+<li>All work is done using spreadsheets. There is no need to learn any additional mapping or transformation language (e.g. XSLT).</li>
+<li>The tool analyses MARC input records in order to generate easy-to-use mapping templates. These templates are focused on facilitating the decision-making task, errors discovery and the evaluation of the whole transformation process.</li>
+<li>It allows the user to use any vocabulary formalized as RDFS/OWL.</li>
+<li>It includes a minimal configuration file that allows the user to adjust some features of the process . However, the tool is preconfigured to be used out of the box, following the <a href="http://www.ifla.org/publications/functional-requirements-for-bibliographic-records" rel="noopener">FRBR</a> model (Functional Requirements for Bibliographic Records).</li>
+<li>It includes a lightweight SPARQL server (<a href="http://openjena.org/wiki/Fuseki" rel="noopener">Fuseki</a>) that allows the user to perform queries against the generated data with no extra configuration or data loading.</li>
+</ul>
+<p>MARiMbA has been successfully used to transform around 7 million MARC 21 records from the <a href="http://datos.bne.es/" rel="noopener">Spanish National Library</a>, which produced around 60 million RDF triples. The resulting data are available via SPARQL at <a href="http://datos.bne.es/sparql" rel="noopener">http://datos.bne.es/sparql</a>. Additionally, an RDF resource example can be found at <a href="http://datos.bne.es/resource/XX1718747" rel="noopener">http://datos.bne.es/resource/XX1718747</a>.</p>
+<h2>How to use it?</h2>
+<p>You need:</p>
+<ul>
+<li>MARC records (authority and/or bibliographic) in ISO 2709 format</li>
+<li>Java 1.5 or newer on the path (check with java -version if you're not sure)</li>
+<li>Spreadsheet editor (<a href="http://www.openoffice.org/" rel="noopener">OpenOffice</a>, <a href="http://www.libreoffice.org/" rel="noopener">LibreOffice</a>, Ms Excel, etc.)</li>
+</ul>
+<p>Steps:</p>
+<ol>
+<li>Save/move MARC files to the <strong>data</strong> folder. The files containing bibliographic records go to the <strong>data/bibliographic</strong> folder, authority ones go to <strong>data/authority</strong>. The tool transforms as many files as you like.</li>
+<li>Execute the following command to generate mapping template spreadsheets: &quot;<em>marimba --generatemappings -a -b</em>&quot;  This action generates 3 different spreadsheets: classificationMapping y annotationMapping and relationsMapping. Additionally, it creates an extra spreadsheet, called alias, that can be used to define short names for RDF classes and properties URIs. Spreadsheets are found by default in the <strong>mappings</strong> folder.</li>
+<li>Using the aforementioned spreadsheets, establish mappings between MARC metadata and RDF classes and properties. Each spreadsheet has a clearly defined function:
+<ul>
+<li><em>classificationMapping</em>: it is used to assign an specific RDF class or type to the MARC records that presents a certain combination of fields/subfields.</li>
+<li><em>annotationMapping</em>: it maps MARC subfields to RDF properties.</li>
+<li><em>relationsMapping</em>: it aims at establishing a relationship (using and RDFS property or an OWL object property) between to resources that present a certain subfield variation.</li>
+</ul>
+</li>
+<li>Save/move vocabulary files to <strong>models</strong> folder. To do that, you just need to download the RDF files of the vocabularies you have used or export them if you were using an ontology editor (e.g. <a href="http://neon-toolkit.org/wiki/Main_Page" rel="noopener">NeOnToolkit</a> or <a href="http://protege.stanford.edu/" rel="noopener">Protégé</a>).</li>
+<li>Run the following command to generate RDF: &quot;<em>marimba --generaterdf -a -b --writeresultado.rdf&quot;</em></li>
+<li>You can inspect the results using SPARQL and the lightweight FUSEKI server that MARiMbA incorporates by running: &quot;<em>run-marimba-server&quot;</em></li>
+</ol>
+<p>Go to <a href="http://localhost:3030/" rel="noopener">http://localhost:3030/</a> and start running your SPARQL queries to see the transformed data.</p>
+<h2>Interested?</h2>
+<p>The tool will be available early 2012. However, if you would like to have more information or would like to try it, contact: <a href="mailto:dvila@fi.upm.es">dvila@fi.upm.es</a> or <a href="mailto:boris.villazon@terrazas.name">boris.villazon@terrazas.name</a></p>
+</div></div>
+</main>
+<footer class="colophon">
+  <p><span>© Ontology Engineering Group · Universidad Politécnica de Madrid</span><span>Avda. Montepríncipe, s/n, Boadilla del Monte, 28660, Spain</span>
+  <span><a href="/en/about/">About OEG</a> · <a href="/en/publications/">Publications</a> · <a href="/en/events/">Events</a> · <a href="https://github.com/oeg-upm" rel="noopener">GitHub</a></span></p>
+</footer>
+</body>
+</html>

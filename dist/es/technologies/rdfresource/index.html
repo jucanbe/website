@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OGSA-DAI RDF Resource · OEG</title>
+<meta name="description" content="Grupo de investigación en Ingeniería Ontológica, Web Semántica, Datos Enlazados y Lenguaje Natural de la Universidad Politécnica de Madrid.">
+<meta name="theme-color" content="#ffffff">
+<link rel="alternate" hreflang="es" href="/es/technologies/rdfresource/">
+<link rel="alternate" hreflang="en" href="/en/technologies/rdfresource/">
+<meta property="og:title" content="OGSA-DAI RDF Resource · OEG">
+<meta property="og:description" content="Grupo de investigación en Ingeniería Ontológica, Web Semántica, Datos Enlazados y Lenguaje Natural de la Universidad Politécnica de Madrid.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_ES">
+<meta property="og:image" content="/images/generated/editorial-c/social-preview.png">
+<link rel="icon" href="/images/brand/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="/images/brand/apple-touch-icon.png">
+<link rel="stylesheet" href="/fonts/source-serif-4/font.css">
+<link rel="stylesheet" href="/fonts/inter/font.css">
+<link rel="stylesheet" href="/assets/site.css">
+<script src="/assets/oeg.js" defer></script>
+
+</head>
+<body class="t-technology">
+<a class="skip" href="#main">Saltar al contenido</a>
+<header class="masthead">
+  <a class="brand" href="/es/"><img class="brand__logo" src="/images/brand/oeg-upm-logo.png" alt="Ontology Engineering Group — Inicio" width="407" height="298"></a>
+  <button class="nav-toggle" type="button" data-nav-toggle aria-controls="site-nav" aria-expanded="false"><span class="visually-hidden">Abrir el menú</span><span aria-hidden="true">Menú</span></button>
+  <nav id="site-nav" class="nav" aria-label="Menú"><ul><li><a href="/es/research/">Investigación</a></li><li><a href="/es/projects/">Proyectos</a></li><li><a href="/es/people/">Personas</a></li><li><a href="/es/results/" aria-current="page">Resultados</a></li><li><a href="/es/opportunities/">Únete</a></li><li><a href="/es/news/">Noticias y eventos</a></li><li><a href="/es/contact/">Contacto</a></li></ul></nav>
+  <a class="lang-switch" href="/en/technologies/rdfresource/" hreflang="en" lang="en"><span aria-hidden="true">EN</span><span class="visually-hidden">Read in English</span></a>
+</header>
+<main id="main" class="main">
+<div class="article"><header class="page-head page-head--detail">
+  <div><p class="kicker">Tecnologías</p><h1>OGSA-DAI RDF Resource</h1>
+  
+  </div>
+  <figure class="page-head__logo"><img src="/images/stories/tecnologias/RDFResource1.png" alt="" loading="lazy" decoding="async"></figure>
+</header>
+<div class="prose"><p><strong>OGSA-DAI RDF Resource</strong> es una extension al sistema de acceso a datos <a href="http://www.ogsadai.org.uk/" rel="noopener">OGSA-DAI</a>. Esta extensión extiende OGSA-DAI añadiéndole un nuevo recurso de datos a los ya existentes en el framework (bases de datos relacionales, XML y archivos). Este nuevo recurso accede a datos en RDF almacenados en una base de datos RDF o accesibles mediante SPARQL endpoints. El acceso se realiza mediante el framework RDF <a href="http://jena.sourceforge.net/" rel="noopener">Jena</a> y <a href="http://openjena.org/SDB/" rel="noopener">Jena SDB</a>. En la siguiente figura se muestra la extensión dentro del contexto de OGSA-DAI. Esta imagen también muestra otra extensión a OGSA-DAI, la cual accede a un sistema RDB2RDF encargado de acceder a bases de datos relacionales mediante consultas a una ontología.</p>
+<p>El nuevo recurso RDF es el encargado de configurar el acceso a los repositorios RDF. El acceso real lo realizan actividades complementarias a él. Estas actividades acceden al recurso, el cual configura los reursos de datos. Las actividades consultan posteriormente los recursos de datos y procesan los resultados de las consultas. Estos resultados son convertidos al formato interno de OGSA-DAI. Este formato son tuplas de la forma (calor1, valor2, …) y mediante este formato es posible integrar los resultados de otras consultas a otros recursos de datos de OGSA-DAI. La arquitectura del sistema se muestra en la siguiente figura. El código del recurso puede descargarse del SVN de <a href="http://sourceforge.net/apps/trac/ogsa-dai/" rel="noopener">OGSA-DAI</a>.</p>
+<p><img loading="lazy" decoding="async" alt="RDFResource2" src="/images/stories/tecnologias/RDFResource2.png"></p>
+<p>Este recurso se utilice actualmente en el proyecto <a href="/es/projects/admire/">ADMIRE</a> y también es utilizado por el <a href="http://www.scitech.ac.uk/" rel="noopener">Sciences and Technologies Facilities Council</a>  en el Reino Unido.</p>
+</div></div>
+</main>
+<footer class="colophon">
+  <p><span>© Ontology Engineering Group · Universidad Politécnica de Madrid</span><span>Avda. Montepríncipe, s/n, Boadilla del Monte, 28660, España</span>
+  <span><a href="/es/about/">Sobre el OEG</a> · <a href="/es/publications/">Publicaciones</a> · <a href="/es/events/">Eventos</a> · <a href="https://github.com/oeg-upm" rel="noopener">GitHub</a></span></p>
+</footer>
+</body>
+</html>
